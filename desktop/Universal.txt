@@ -1,0 +1,15 @@
+Open HaintPDF.html in a current browser.
+
+HaintPDF 1.2 · Certificate signing
+
+Open or create an unsigned PDF. Finish edits and use Draw if you want
+a handwritten mark. Select Digitally sign and review an existing PFX/P12
+with its private key, or create a self-signed ID. Save your private P12
+and keep its password separate. Never give the P12 to a recipient.
+
+Choose Sign & download. Send only the signed PDF. Verify it in Acrobat's
+Signatures panel. Save PDF exports the unsigned working copy. Editing
+after signing can invalidate signatures. Detected signed files open
+read-only. HaintPDF does not validate received signatures, issuer trust
+or revocation. Self-signed identities require independent verification.
+Signing uses local time without a trusted timestamp service.

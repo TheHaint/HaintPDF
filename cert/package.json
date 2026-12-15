@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@libpdf/core": "^0.5.4",
+    "esbuild": "^0.28.2",
+    "node-forge": "^1.4.5"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+private/
+__pycache__/
+.DS_Store
+.env*
+*.p12
+*.pfx
+*.pem
+*.key
+*.pdf
+*.log
+desktop/aarch64
+desktop/x86_64

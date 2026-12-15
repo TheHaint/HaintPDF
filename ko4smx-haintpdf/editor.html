@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><meta name=viewport content="width=device-width,initial-scale=1"><title>HaintPDF • PDF desk</title>
+<link rel="stylesheet" href="./assets/folio.css?v=1.2.0">
+<body class=start><header><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="#affece" stroke-width="2.4" stroke-linejoin="round"><path d="M4 3H19L26 10V31H4Z M18 3V11H26 M9 17H21 M9 23H16"/></svg><b>HaintPDF</b><i></i><small class=intro>PDF editor</small><div id=name class=edit></div><i class=edit></i><button class=edit id=open>Open</button><button class=edit id=fresh>New</button><button class="edit primary" id=save>↓ Save PDF</button></header>
+<input hidden type=file accept="application/pdf,.pdf" id=file>
+<nav class=edit><button id=select>↖ Select</button><button id=type>T &nbsp; Add text</button><button id=sign>✎ &nbsp; Draw</button><button class="primary" id="digitalSign">Digitally sign</button><span></span><button id=undo>↶ Undo</button><button id=redo>↷ Redo</button><span></span><button id=append>＋ Page</button></nav>
+<div class=edit id=hint></div>
+<main id=desk>
+<section id=welcome class=intro>
+<svg viewBox="0 0 240 165" width="210" aria-hidden=true><circle cx="119" cy="84" r="78" fill="#e6f5ee"/><g transform="rotate(-13 115 85)"><rect x="61" y="22" width="100" height="127" rx="7" fill="#81ceac"/></g><g transform="rotate(7 120 80)"><rect x="73" y="14" width="97" height="130" rx="7" fill="white" stroke="#16493d" stroke-width="2.6"/><path d="M89 36h37" stroke="#126b54" stroke-width="7"/><path d="M89 55h65m-65 12h65m-65 12h46m-46 48h65" stroke="#c5d8d2" stroke-width="4"/><path d="M88 116Q121 76 109 102T106 111Q120 99 118 111T125 111T135 113L153 109" fill="none" stroke="#07634d" stroke-width="2.5"/></g><path d="M145 119l7-22 50-56q6-5 14 6l-50 60z" fill="#efb651" stroke="#163f35" stroke-width="3"/><path d="M152 97l14 10m27-56 14 11" stroke="#163f35" stroke-width="3"/></svg>
+<h1>Read, write &amp; sign PDFs</h1><p>Drop a PDF here or start with a blank page.<br>Draw a signature or sign digitally with a PFX or P12.</p><div class=row><button class=primary id=choose>Open PDF</button><button id=blank>＋ New PDF</button></div><small>Your files stay on this device. Save a copy before leaving.</small>
+<section class="downloads" aria-labelledby="offline-title">
+<h2 id="offline-title">Download HaintPDF</h2>
+<p>Use the editor offline in your browser.</p>
+<a href="./assets/downloads/HaintPDF-Mac.zip" download="HaintPDF-Mac.zip"><strong>Mac</strong><span>Intel &amp; Apple silicon</span><em>ZIP · 1.3 MB ↓</em></a>
+<a href="./assets/downloads/HaintPDF-Windows.zip" download="HaintPDF-Windows.zip"><strong>Windows</strong><span>64-bit (x64)</span><em>ZIP · 1.3 MB ↓</em></a>
+<a href="./assets/downloads/HaintPDF-Universal.zip" download="HaintPDF-Universal.zip"><strong>Universal</strong><span>Browser only</span><em>ZIP · 1.3 MB ↓</em></a>
+<small>Extract the ZIP before opening the app. The launchers are unsigned and may trigger a warning. For Universal, open the extracted HaintPDF.html in your browser.</small>
+</section></section>
+<div id=paper class=edit><canvas id=page></canvas><div id=layer></div></div></main>
+<footer class=edit><button id=prev aria-label="Previous page">‹</button><input id=num aria-label=Page type=number min=1><label id=count for=num></label><button id=next aria-label="Next page">›</button>　<button id=minus aria-label="Zoom out">−</button><output id=scale></output><button id=plus aria-label="Zoom in">＋</button><button id=fit>Fit width</button></footer>
+<dialog id=editor><h2 id=title></h2><div id=words><textarea id=entry placeholder="Type here…"></textarea></div><div id=ink><canvas id=pad width=1000 height=360></canvas><small>Draw with a mouse, finger or stylus. Visible signature only.</small></div><div class=row><label id=units for=size></label><input type=number id=size style="width:84px"><input type=color id=color aria-label="Text color" style="padding:3px;height:38px"><button id=clear>Clear</button><i></i><button id=cancel>Cancel</button><button class=primary id=apply>Apply</button></div></dialog>
+<dialog id="digital" aria-labelledby="dTitle">
+<h2 id="dTitle">Digitally sign PDF</h2>
+<div id="setup">
+<label>Digital ID<select id="source"><option value="file">Use a PFX or P12 file</option><option value="new">Create a self-signed ID</option></select></label>
+<label id="importLabel">Certificate and private key<input type="file" accept=".pfx,.p12" id="identity"></label>
+<div id="creating" hidden>
+<label>Full name on certificate<input id="person" maxlength="64" autocomplete="off"></label>
+<small>RSA 3072 · Valid for two years. A self-signed ID cannot independently prove your identity. Recipients must establish trust separately.</small>
+</div>
+<label>Password<input type="password" id="pwd" autocomplete="off" maxlength="512"></label>
+<div hidden id="repeat"><label>Confirm password<input type="password" id="again" autocomplete="new-password" maxlength="512"></label><small>Use at least 14 characters. Keep the downloaded P12 private. A lost password cannot be recovered.</small></div>
+<p>Your key and password stay on this device. Only the public certificate is included in the PDF.</p>
+</div>
+<div hidden id="review">
+<div id="card"><strong id="owner"></strong><div id="details"></div><details><summary>SHA-256 certificate fingerprint</summary><code id="finger"></code></details></div>
+<p id="trust"></p>
+<div id="backup" hidden><button id="getId">Download private ID (.p12)</button><small>Keep this file and password for future signatures. Never send your P12 to a recipient.</small></div>
+<label>Reason (optional)<input id="reason" maxlength="120" placeholder="Approved for release"></label>
+<p id="signInfo"></p>
+</div>
+<small id="notice" role="status"></small>
+<div class="row"><button id="leave">Cancel</button><i></i><button class="primary" id="proceed">Review ID</button></div>
+</dialog>
+<div hidden id=busy>Working…</div>
+
+<noscript>Enable JavaScript to use HaintPDF.</noscript>
+<script src="./assets/pdf-lib.js"></script>
+<script src="./assets/signkit.js?v=1.2.0"></script>
+<script type="module" src="./assets/folio.js?v=1.2.0"></script>
+</body></html>

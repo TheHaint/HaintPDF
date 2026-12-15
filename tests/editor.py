@@ -1,0 +1,25 @@
+from playwright.sync_api import sync_playwright
+import fitz,pathlib
+doc=fitz.open();doc.new_page().insert_text((50,50),'Original');doc.new_page().set_rotation(90);doc.save('in.pdf')
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=__import__('os').environ.get('CHROMIUM'))
+ p=b.new_page();p.set_default_timeout(4500)
+ p.on('pageerror',lambda e: print('Error',str(e)[:250]))
+ p.on('console',lambda m:print(m.text[:180]))
+ p.on('dialog',lambda d:(print(d.message),d.dismiss()))
+ p.on('request',lambda r:print(r.method,r.url[:80]))
+ p.goto(__import__('os').environ['TEST_URL'])
+ p.set_input_files('#file','in.pdf')
+ def click(s):p.click('#'+s)
+ click('next');p.wait_for_timeout(300)
+ click('type');p.click('#layer',position=dict(x=90,y=100));p.fill('#entry','Signed here');click('apply')
+ r=p.locator('.mark').bounding_box();p.mouse.move(r['x']+5,r['y']+5);p.mouse.down();p.mouse.move(r['x']+65,r['y']+35,steps=8);p.mouse.up();print(p.locator('.mark').bounding_box(),r)
+ click('undo');click('redo');click('sign');p.click('#layer',position=dict(x=90,y=190))
+ r=p.locator('#pad').bounding_box();p.mouse.move(r['x']+20,r['y']+50);p.mouse.down()
+ for x,y in [(70,20),(40,90),(125,50),(190,85)]:p.mouse.move(r['x']+x,r['y']+y,steps=5)
+ p.mouse.up();click('apply');click('append')
+ with p.expect_download() as dl:click('save')
+ dl.value.save_as('out.pdf')
+ out=fitz.open('out.pdf');print(len(out),[pg.get_text() for pg in out],len(out[1].get_images()))
+ assert len(out)==3 and 'Signed here' in out[1].get_text() and len(out[1].get_images())==1
+ click('fresh');p.wait_for_timeout(400);print(p.inner_text('#count'))

@@ -1,0 +1,29 @@
+HaintPDF for Mac
+
+Open HaintPDF.app. You can also move it to Applications.
+If macOS blocks the app, right-click it, choose Show Package Contents,
+and open Contents/Resources/HaintPDF.html in your browser.
+
+The launcher opens the included offline editor in your default browser.
+No account, web server or internet connection is needed. If your default
+HTML app is a text editor, open HaintPDF.html in a recent browser instead.
+These launchers have no verified publisher signature.
+
+Select Open PDF or New PDF. Choose Add text or Sign and click the page
+to place your addition. Drag to move it. Use Save PDF before closing.
+Keep the original. Visible signatures are drawn marks. The editor does
+not provide digital certificates or redaction. Use unlocked documents.
+
+HaintPDF 1.2 · Certificate signing
+
+Open or create an unsigned PDF. Finish edits and use Draw if you want
+a handwritten mark. Select Digitally sign and review an existing PFX/P12
+with its private key, or create a self-signed ID. Save your private P12
+and keep its password separate. Never give the P12 to a recipient.
+
+Choose Sign & download. Send only the signed PDF. Verify it in Acrobat's
+Signatures panel. Save PDF exports the unsigned working copy. Editing
+after signing can invalidate signatures. Detected signed files open
+read-only. HaintPDF does not validate received signatures, issuer trust
+or revocation. Self-signed identities require independent verification.
+Signing uses local time without a trusted timestamp service.
